@@ -1,6 +1,6 @@
-/* Tokens do estilo club flyer × Hermes.
+/* Flyer · tokens
  * Personalize a marca aqui: cores, fonte, pesos e espaçamento.
- * O resto do CSS só lê estas variáveis. */
+ * Os componentes só leem estas variáveis. */
 :root {
   /* ---------- Cores da marca ---------- */
   --color-paper: #0b0b1f;          /* fundo: azul-marinho */
@@ -27,6 +27,7 @@
   --display-weight: 300;           /* pesos usados: só 300, 400 e 600 */
   --display-stretch: 62%;          /* largura condensada do display */
   --tracking-display: -0.02em;
+  --font-code: ui-monospace, "Cascadia Code", Consolas, monospace;  /* só em trechos de código, nunca na interface */
 
   --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem;
   --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;

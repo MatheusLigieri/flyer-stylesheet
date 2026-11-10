@@ -1,4 +1,4 @@
-/* Regras-base: reset leve, tipografia, foco, utilitários e movimento reduzido. */
+/* Flyer · base: reset leve, tipografia, foco e movimento reduzido. */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
 html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); scroll-behavior: smooth; }
@@ -6,15 +6,15 @@ body {
   margin: 0; min-height: 100dvh;
   background: var(--color-paper); color: var(--color-ink);
   font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55;
-  -webkit-font-smoothing: antialiased; caret-color: var(--color-accent);
+  -webkit-font-smoothing: antialiased; caret-color: var(--color-accent-soft);
 }
-::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
+::selection { background: color-mix(in oklab, var(--color-accent) 45%, transparent); color: var(--color-ink); }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
 a:hover { color: var(--color-accent-soft); }
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
   margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-stretch: var(--display-stretch);
   font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.05;
   overflow-wrap: break-word; min-width: 0; text-wrap: balance;
@@ -22,18 +22,15 @@ h1, h2, h3 {
 h1 { max-width: 20ch; font-size: var(--text-display); }
 h2 { max-width: 30ch; font-size: var(--text-section); }
 h3 { max-width: 40ch; font-size: var(--text-title); font-weight: 400; line-height: 1.2; }
+h4 { font-size: var(--text-2xl); font-weight: 400; }
 p { margin: 0; text-wrap: pretty; }
 p:not([class]) { max-width: 65ch; }
-.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
 
 img, video { max-width: 100%; height: auto; display: block; }
 svg { display: block; }
 [hidden] { display: none !important; }
-button, input, select, textarea { font: inherit; }
-
-.wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
-.num { font-variant-numeric: tabular-nums; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+button, input, select, textarea { font: inherit; color: inherit; }
+code, kbd, pre { font-family: var(--font-code); font-size: 0.9em; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

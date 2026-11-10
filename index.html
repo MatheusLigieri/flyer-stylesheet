@@ -3,88 +3,436 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Troque: título, descrição, og:* e canonical. O JS atualiza título e descrição ao trocar a língua. -->
-    <title>Seu Nome // Sua área</title>
-    <meta name="description" content="Uma frase sobre quem você é e o que faz, para buscadores e prévias de link." />
+    <title>Flyer // catálogo de componentes</title>
+    <meta name="description" content="Catálogo da Flyer stylesheet: tokens, layout e componentes no estilo club flyer × Hermes." />
     <meta name="theme-color" content="#0B0B1F" />
-    <meta property="og:title" content="Seu Nome // Sua área" />
-    <meta property="og:description" content="Uma frase sobre quem você é e o que faz." />
-    <meta property="og:type" content="website" />
-    <!-- <meta property="og:url" content="https://seu-dominio.dev/" /> -->
-    <!-- <link rel="canonical" href="https://seu-dominio.dev/" /> -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" />
-    <link rel="stylesheet" href="./styles/main.css" />
+    <link rel="stylesheet" href="./flyer/flyer.css" />
+    <link rel="stylesheet" href="./docs/catalog.css" />
   </head>
-  <body>
+  <body class="flyer-frame">
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
     <header class="topbar">
       <nav class="topbar__inner wrap" aria-label="Principal">
         <div class="topbar__group">
-          <a class="topbar__link" href="#casos" data-i18n="nav.cases">Casos</a>
-          <a class="topbar__link" href="#trajetoria" data-i18n="nav.timeline">Trajetória</a>
+          <a class="topbar__link" href="#fundamentos">Fundamentos</a>
+          <a class="topbar__link" href="#componentes">Componentes</a>
         </div>
-        <!-- Troque: a marca em duas linhas (nome e sobrenome, ou nome e área). -->
-        <a href="#topo" class="brand" data-i18n-aria="nav.home" aria-label="Seu Nome, início">
-          <span>Seu</span><span>Nome</span>
-        </a>
+        <a href="#topo" class="brand" aria-label="Flyer, início"><span>Flyer</span><span>stylesheet</span></a>
         <div class="topbar__group topbar__group--end">
-          <a class="topbar__link" href="#ferramentas" data-i18n="nav.stack">Ferramentas</a>
-          <div class="lang" role="group" aria-label="Idioma / Language">
-            <button type="button" class="lang__btn" data-lang="pt-br" aria-pressed="true">PT</button>
-            <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
-          </div>
-          <a href="#contato" class="btn btn--sm" data-i18n="nav.cta">Falar comigo</a>
+          <a class="topbar__link" href="./examples/portfolio/">Exemplo</a>
+          <a href="#uso" class="btn btn--sm">Como usar</a>
         </div>
       </nav>
     </header>
 
     <main id="conteudo">
-      <noscript>
-        <!-- Versão sem JavaScript. Mantenha alinhada com scripts/content.js. -->
-        <div class="noscript wrap">
-          <h1>Seu Nome // Sua área</h1>
-          <p class="lead">Seu cargo: uma frase curta sobre o tipo de problema que você resolve e em que escala.</p>
-          <h2>Casos</h2>
-          <ul>
-            <li>Caso principal: uma frase sobre o problema e o que você construiu.</li>
-            <li>Segundo caso: resumo em uma frase.</li>
-            <li>Terceiro caso: resumo em uma frase.</li>
-            <li>Projeto do Lado B: resumo em uma frase.</li>
-            <li>Outro projeto: resumo em uma frase.</li>
-          </ul>
-          <h2>Trajetória</h2>
-          <ul>
-            <li>Jan 2024 a hoje: Empresa atual, cargo</li>
-            <li>Mar 2020 a dez 2023: Empresa anterior, cargo</li>
-            <li>Fev 2017 a mar 2020: Primeira empresa, cargo</li>
-          </ul>
-          <h2>Contato</h2>
-          <ul>
-            <li><a href="mailto:voce@exemplo.com">voce@exemplo.com</a></li>
-            <li><a href="https://www.linkedin.com/in/seu-perfil/">LinkedIn</a></li>
-            <li><a href="https://github.com/seu-usuario">GitHub</a></li>
-          </ul>
+      <section id="topo" class="hero laser-host">
+        <div class="laser" style="--y: 18%; --a: -9deg" aria-hidden="true"></div>
+        <div class="laser laser--ink" style="--y: 12%; --a: 6deg" aria-hidden="true"></div>
+        <div class="laser laser--blue" style="--y: 30%; --a: 14deg" aria-hidden="true"></div>
+        <div class="hero__inner wrap">
+          <h1>Flyer<br />// stylesheet</h1>
+          <p class="lead">Tokens, layout e componentes no estilo club flyer × Hermes. HTML, CSS e um pouco de JavaScript, sem build.</p>
+          <div class="hero__actions">
+            <a class="btn" href="#componentes">Ver componentes</a>
+            <a class="btn btn--quiet" href="./examples/portfolio/">Abrir o exemplo</a>
+          </div>
         </div>
-      </noscript>
-      <div id="app"></div>
+      </section>
+
+      <div class="marquee">
+        <div class="marquee__track">
+          <span>Tarjas</span><span>/</span><span>Lasers</span><span>/</span><span>Painéis</span><span>/</span><span>Lado B</span><span>/</span><span>Trajetória</span><span>/</span><span>Dialog</span><span>/</span>
+        </div>
+        <button type="button" class="marquee__toggle" data-label-pause="Pausar a faixa" data-label-play="Retomar a faixa"></button>
+      </div>
+
+      <!-- ================= Como usar ================= -->
+      <section id="uso">
+        <div class="section__inner wrap">
+          <div class="section__head">
+            <h2>Como usar</h2>
+            <p class="section__lead">Copie a pasta flyer/ para o seu projeto, carregue a fonte, o CSS e, se quiser os comportamentos, o JS.</p>
+          </div>
+          <div class="demo" data-code>
+            <template>
+              <link rel="preconnect" href="https://fonts.googleapis.com" />
+              <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+              <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" />
+              <link rel="stylesheet" href="flyer/flyer.css" />
+              <script src="flyer/flyer.js" defer></script>
+            </template>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Fundamentos ================= -->
+      <section id="fundamentos" class="section--alt">
+        <div class="section__inner wrap">
+          <div class="section__head">
+            <h2>Fundamentos</h2>
+            <p class="section__lead">Tudo sai de flyer/tokens.css. Troque os valores lá e o resto acompanha.</p>
+          </div>
+
+          <div class="stack stack--lg">
+            <h3>Cores</h3>
+            <div class="swatches">
+              <div class="swatch"><span class="swatch__chip" style="background: var(--color-paper)"></span>Fundo<code>--color-paper</code></div>
+              <div class="swatch"><span class="swatch__chip" style="background: var(--color-paper-2)"></span>Fundo alternado<code>--color-paper-2</code></div>
+              <div class="swatch"><span class="swatch__chip" style="background: var(--color-paper-3)"></span>Estado ativo<code>--color-paper-3</code></div>
+              <div class="swatch"><span class="swatch__chip" style="background: var(--color-ink)"></span>Texto<code>--color-ink</code></div>
+              <div class="swatch"><span class="swatch__chip" style="background: var(--color-muted)"></span>Legenda<code>--color-muted</code></div>
+              <div class="swatch"><span class="swatch__chip" style="background: var(--color-rule-strong)"></span>Fio forte<code>--color-rule-strong</code></div>
+              <div class="swatch"><span class="swatch__chip" style="background: var(--color-accent)"></span>Azul elétrico<code>--color-accent</code></div>
+              <div class="swatch"><span class="swatch__chip" style="background: var(--color-accent-soft)"></span>Azul suave<code>--color-accent-soft</code></div>
+              <div class="swatch"><span class="swatch__chip" style="background: var(--color-laser)"></span>Laser, só em linha<code>--color-laser</code></div>
+            </div>
+          </div>
+
+          <div class="stack stack--lg">
+            <h3>Tipografia</h3>
+            <div class="type-scale">
+              <div class="type-scale__row"><code>.poster</code><span class="poster">Cartaz</span></div>
+              <div class="type-scale__row"><code>.display</code><span class="display" style="font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 300">Título de seção</span></div>
+              <div class="type-scale__row"><code>.display-s</code><span class="display-s" style="font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 300">Título de caso</span></div>
+              <div class="type-scale__row"><code>h4</code><h4>Item de lista</h4></div>
+              <div class="type-scale__row"><code>.lead</code><p class="lead">Parágrafo de abertura, um pouco maior que o corpo.</p></div>
+              <div class="type-scale__row"><code>corpo</code><p>Texto corrido em Archivo na largura normal, peso 400. Os pesos usados são só 300, 400 e 600.</p></div>
+              <div class="type-scale__row"><code>.muted .text-sm</code><p class="muted text-sm">Legenda, período, rótulo.</p></div>
+            </div>
+          </div>
+
+          <div class="stack stack--lg">
+            <h3>Layout</h3>
+            <p class="muted"><code>.wrap</code> centraliza e aplica as margens. <code>.split</code> divide em 7/5, <code>.split--5-7</code> em 5/7, e as duas viram uma coluna abaixo de 60rem. <code>.grid</code> distribui colunas com mínimo em <code>--min</code>. <code>.stack</code> e <code>.cluster</code> empilham e enfileiram com espaço.</p>
+            <div class="demo" data-code>
+              <div class="split">
+                <div class="panel panel--4x3"><span class="tarja">7 partes</span></div>
+                <div class="panel panel--4x3"><span class="tarja">5 partes</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Componentes ================= -->
+      <section id="componentes">
+        <div class="section__inner wrap">
+          <div class="section__head">
+            <h2>Componentes</h2>
+            <p class="section__lead">Cada um é independente em flyer/components.css. Abra "Ver HTML" para copiar.</p>
+          </div>
+
+          <ul class="docs-index">
+            <li><a href="#c-tarja">Tarja</a></li>
+            <li><a href="#c-botoes">Botões</a></li>
+            <li><a href="#c-segmentado">Controle segmentado</a></li>
+            <li><a href="#c-lasers">Lasers e painel</a></li>
+            <li><a href="#c-faixa">Faixa</a></li>
+            <li><a href="#c-caso">Caso e números</a></li>
+            <li><a href="#c-ladob">Lista de faixas</a></li>
+            <li><a href="#c-trajetoria">Trajetória</a></li>
+            <li><a href="#c-grupos">Grupos de lista</a></li>
+            <li><a href="#c-links">Linhas de link</a></li>
+            <li><a href="#c-dialog">Dialog</a></li>
+            <li><a href="#c-form">Formulário</a></li>
+            <li><a href="#c-aviso">Aviso</a></li>
+            <li><a href="#c-abas">Abas</a></li>
+            <li><a href="#c-sanfona">Sanfona</a></li>
+            <li><a href="#c-tabela">Tabela</a></li>
+            <li><a href="#c-citacao">Citação e fio</a></li>
+          </ul>
+
+          <div class="doc" id="c-tarja">
+            <div class="doc__head"><h3>Tarja</h3><p>A etiqueta do flyer: texto curto, caixa normal, peso 600. Use sobre imagens, para status e para setores.</p></div>
+            <div class="demo" data-code>
+              <div class="cluster">
+                <span class="tarja">Tarja padrão</span>
+                <span class="tarja tarja--accent">Tarja azul</span>
+                <span class="tarja tarja--outline">Tarja vazada</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc" id="c-botoes">
+            <div class="doc__head"><h3>Botões</h3><p><code>.btn</code> é o principal; <code>--accent</code>, <code>--quiet</code> e <code>--sm</code> são variações. <code>.link-btn</code> é um botão com cara de link e <code>.icon-btn</code> tem 44px.</p></div>
+            <div class="demo" data-code>
+              <div class="cluster">
+                <button type="button" class="btn">Principal</button>
+                <button type="button" class="btn btn--accent">Azul</button>
+                <button type="button" class="btn btn--quiet">Discreto</button>
+                <button type="button" class="btn btn--sm">Pequeno</button>
+                <button type="button" class="btn" disabled>Desativado</button>
+                <button type="button" class="link-btn">Ver detalhes</button>
+                <button type="button" class="icon-btn" aria-label="Fechar">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc" id="c-segmentado">
+            <div class="doc__head"><h3>Controle segmentado</h3><p>Escolha entre poucas opções, como o seletor PT/EN. Marque a ativa com <code>aria-pressed="true"</code>.</p></div>
+            <div class="demo" data-code>
+              <div class="segmented" role="group" aria-label="Idioma">
+                <button type="button" class="segmented__btn" aria-pressed="true">PT</button>
+                <button type="button" class="segmented__btn" aria-pressed="false">EN</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc" id="c-lasers">
+            <div class="doc__head"><h3>Lasers e painel</h3><p>O pai recebe <code>.laser-host</code>; cada <code>.laser</code> aceita altura em <code>--y</code> e ângulo em <code>--a</code>. O <code>.panel</code> é a superfície azul, com imagem opcional (<code>.panel__img</code>) e tarja no pé.</p></div>
+            <div class="demo" data-code>
+              <figure class="panel panel--4x3 laser-host">
+                <div class="laser" style="--y: 30%; --a: -12deg" aria-hidden="true"></div>
+                <div class="laser laser--ink" style="--y: 42%; --a: 8deg" aria-hidden="true"></div>
+                <div class="laser laser--blue" style="--y: 60%; --a: -4deg" aria-hidden="true"></div>
+                <figcaption class="tarja">Ferramenta | Ferramenta</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="doc" id="c-faixa">
+            <div class="doc__head"><h3>Faixa</h3><p>Rola sozinha, pausa no hover, no foco e no botão. Com movimento reduzido, fica parada e o botão some. O flyer.js duplica a trilha.</p></div>
+            <div class="demo demo--bleed" data-code>
+              <div class="marquee">
+                <div class="marquee__track">
+                  <span>Tema um</span><span>/</span><span>Tema dois</span><span>/</span><span>Tema três</span><span>/</span><span>Tema quatro</span><span>/</span>
+                </div>
+                <button type="button" class="marquee__toggle" data-label-pause="Pausar a faixa" data-label-play="Retomar a faixa"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc" id="c-caso">
+            <div class="doc__head"><h3>Caso e números</h3><p>Card de trabalho. Combine com <code>.split</code> para o caso principal e com <code>.stats</code> para números grandes.</p></div>
+            <div class="demo demo--alt" data-code>
+              <article class="split split--center">
+                <figure class="panel panel--4x3 laser-host">
+                  <div class="laser" style="--y: 30%; --a: -12deg" aria-hidden="true"></div>
+                  <figcaption class="tarja">Ferramenta | Ferramenta</figcaption>
+                </figure>
+                <div class="case">
+                  <h3 class="case__title">Nome do caso</h3>
+                  <p class="case__meta">Setor</p>
+                  <p class="case__summary">Uma frase sobre o problema e o que foi construído.</p>
+                  <div class="stats">
+                    <div class="stat"><span class="stat__value">~100K</span><span class="stat__text">um número de escala</span></div>
+                    <div class="stat"><span class="stat__value">3x</span><span class="stat__text">um ganho medido</span></div>
+                  </div>
+                  <p class="case__impact"><strong>Impacto: </strong>o efeito em uma linha.</p>
+                  <button type="button" class="link-btn" data-dialog-open="demo-dialog">Ver detalhes</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="doc" id="c-ladob">
+            <div class="doc__head"><h3>Lista de faixas</h3><p>O "Lado B": projetos menores em linhas, com título, setor, resumo e ação.</p></div>
+            <div class="demo" data-code>
+              <ol class="tracklist">
+                <li class="tracklist__item">
+                  <div class="tracklist__head"><h4 class="tracklist__title">Projeto paralelo</h4><p class="case__meta">Setor</p></div>
+                  <div class="tracklist__body"><p>Resumo do projeto numa frase.</p><p class="stack-line">Ferramenta | Ferramenta</p></div>
+                  <button type="button" class="link-btn">Ver detalhes</button>
+                </li>
+                <li class="tracklist__item">
+                  <div class="tracklist__head"><h4 class="tracklist__title">Outro projeto</h4><p class="case__meta">Setor</p></div>
+                  <div class="tracklist__body"><p>Mais um projeto da lista.</p><p class="stack-line">Ferramenta</p></div>
+                  <button type="button" class="link-btn">Ver detalhes</button>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="doc" id="c-trajetoria">
+            <div class="doc__head"><h3>Trajetória</h3><p>Linha do tempo em três colunas. <code>--current</code> destaca o período atual.</p></div>
+            <div class="demo" data-code>
+              <ol class="timeline">
+                <li class="timeline__item timeline__item--current"><span class="timeline__period">Jan 2024 a hoje</span><span class="timeline__title">Empresa atual</span><span class="timeline__text">Cargo, área ou foco</span></li>
+                <li class="timeline__item"><span class="timeline__period">Mar 2020 a dez 2023</span><span class="timeline__title">Empresa anterior</span><span class="timeline__text">Cargo, área ou foco</span></li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="doc" id="c-grupos">
+            <div class="doc__head"><h3>Grupos de lista</h3><p>Listas curtas em display condensado, dentro de <code>.grid</code>.</p></div>
+            <div class="demo" data-code>
+              <div class="grid">
+                <div class="list-group"><h3 class="list-group__title">Grupo um</h3><ul><li>Item</li><li>Item</li><li>Item</li></ul></div>
+                <div class="list-group"><h3 class="list-group__title">Grupo dois</h3><ul><li>Item</li><li>Item</li><li>Item</li></ul></div>
+                <div class="list-group"><h3 class="list-group__title">Grupo três</h3><ul><li>Item</li><li>Item</li><li>Item</li></ul></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc" id="c-links">
+            <div class="doc__head"><h3>Linhas de link</h3><p>Contato, redes ou downloads em linhas grandes. Dentro de <code>.contact</code> vira o fechamento em cartaz.</p></div>
+            <div class="demo" data-code>
+              <div class="link-rows">
+                <a class="link-row" href="mailto:voce@exemplo.com">
+                  <span class="link-row__label">E-mail</span><span class="link-row__value">voce@exemplo.com</span>
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </a>
+                <a class="link-row" href="https://github.com/seu-usuario" target="_blank" rel="noreferrer">
+                  <span class="link-row__label">GitHub</span><span class="link-row__value">@seu-usuario</span>
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc" id="c-dialog">
+            <div class="doc__head"><h3>Dialog</h3><p>Um <code>&lt;dialog&gt;</code> com moldura azul. <code>data-dialog-open="id"</code> abre, <code>data-dialog-close</code> fecha, Esc e clique fora também fecham.</p></div>
+            <div class="demo" data-code>
+              <button type="button" class="btn btn--quiet" data-dialog-open="demo-dialog">Abrir dialog</button>
+              <dialog class="dialog" id="demo-dialog" aria-labelledby="demo-dialog-title">
+                <div class="dialog__head">
+                  <span class="tarja tarja--accent">Setor</span>
+                  <button type="button" class="icon-btn" data-dialog-close aria-label="Fechar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                  </button>
+                </div>
+                <h3 class="dialog__title" id="demo-dialog-title">Nome do caso</h3>
+                <dl class="dialog__body">
+                  <dt>Contexto</dt><dd>Onde o problema acontecia e para quem.</dd>
+                  <dt>Resultado</dt><dd>O que mudou depois.</dd>
+                </dl>
+                <p class="dialog__foot stack-line">Ferramenta | Ferramenta</p>
+              </dialog>
+            </div>
+          </div>
+
+          <div class="doc" id="c-form">
+            <div class="doc__head"><h3>Formulário</h3><p><code>.field</code> agrupa rótulo, campo, dica e erro. Erro com <code>aria-invalid="true"</code> e <code>aria-describedby</code>.</p></div>
+            <div class="demo" data-code>
+              <form class="grid" style="--min: 260px" onsubmit="return false">
+                <div class="field">
+                  <label class="field__label" for="f-nome">Nome</label>
+                  <input class="input" id="f-nome" type="text" placeholder="Como você quer ser chamado" />
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f-email">E-mail</label>
+                  <input class="input" id="f-email" type="email" value="voce@" aria-invalid="true" aria-describedby="f-email-erro" />
+                  <p class="field__error" id="f-email-erro">Falta o domínio do e-mail.</p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f-assunto">Assunto</label>
+                  <select class="input" id="f-assunto"><option>Projeto</option><option>Vaga</option><option>Outro</option></select>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f-msg">Mensagem</label>
+                  <textarea class="input" id="f-msg" aria-describedby="f-msg-dica"></textarea>
+                  <p class="field__hint" id="f-msg-dica">Duas ou três frases bastam.</p>
+                </div>
+                <fieldset class="fieldset">
+                  <legend>Prefere resposta por</legend>
+                  <label class="check"><input type="radio" name="f-canal" checked /> E-mail</label>
+                  <label class="check"><input type="radio" name="f-canal" /> Telefone</label>
+                </fieldset>
+                <div class="stack stack--sm">
+                  <label class="check"><input type="checkbox" /> Quero receber novidades</label>
+                  <button type="submit" class="btn">Enviar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="doc" id="c-aviso">
+            <div class="doc__head"><h3>Aviso</h3><p>Bloco com fio à esquerda: azul (padrão), <code>--laser</code> para alerta e <code>--ink</code> neutro.</p></div>
+            <div class="demo" data-code>
+              <div class="stack">
+                <div class="notice" role="status"><p class="notice__title">Mensagem enviada</p><p>Respondo em até dois dias úteis.</p></div>
+                <div class="notice notice--laser" role="alert"><p class="notice__title">Algo deu errado</p><p>Tente de novo em alguns minutos.</p></div>
+                <div class="notice notice--ink"><p class="notice__title">Nota</p><p>Os números deste caso não podem ser divulgados.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc" id="c-abas">
+            <div class="doc__head"><h3>Abas</h3><p>Padrão ARIA de abas; o flyer.js troca o painel no clique e com as setas, Home e End.</p></div>
+            <div class="demo" data-code>
+              <div class="tabs">
+                <div class="tabs__list" role="tablist" aria-label="Detalhes do caso">
+                  <button type="button" class="tabs__tab" role="tab" id="t-contexto" aria-controls="p-contexto" aria-selected="true">Contexto</button>
+                  <button type="button" class="tabs__tab" role="tab" id="t-desafio" aria-controls="p-desafio" aria-selected="false">Desafio</button>
+                  <button type="button" class="tabs__tab" role="tab" id="t-resultado" aria-controls="p-resultado" aria-selected="false">Resultado</button>
+                </div>
+                <div role="tabpanel" id="p-contexto" aria-labelledby="t-contexto" tabindex="0"><p>Onde o problema acontecia e para quem.</p></div>
+                <div role="tabpanel" id="p-desafio" aria-labelledby="t-desafio" tabindex="0" hidden><p>O que tornava o problema difícil.</p></div>
+                <div role="tabpanel" id="p-resultado" aria-labelledby="t-resultado" tabindex="0" hidden><p>O que mudou depois.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc" id="c-sanfona">
+            <div class="doc__head"><h3>Sanfona</h3><p>Um <code>&lt;details&gt;</code> nativo: funciona sem JavaScript.</p></div>
+            <div class="demo" data-code>
+              <div>
+                <details class="disclosure"><summary>Quanto tempo leva um projeto?</summary><div class="disclosure__body"><p>Depende do escopo. Uma frase de resposta já ajuda.</p></div></details>
+                <details class="disclosure"><summary>Trabalha remoto?</summary><div class="disclosure__body"><p>Resposta curta aqui.</p></div></details>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc" id="c-tabela">
+            <div class="doc__head"><h3>Tabela</h3><p>Números alinhados à direita com <code>.num</code>. Envolva em <code>.table-wrap</code> para rolar no celular.</p></div>
+            <div class="demo" data-code>
+              <div class="table-wrap">
+                <table class="table">
+                  <caption>Resultados por trimestre</caption>
+                  <thead><tr><th scope="col">Período</th><th scope="col">Entregas</th><th scope="col" class="num">Volume</th></tr></thead>
+                  <tbody>
+                    <tr><td>T1</td><td>Lançamento</td><td class="num">12.400</td></tr>
+                    <tr><td>T2</td><td>Expansão</td><td class="num">38.150</td></tr>
+                    <tr><td>T3</td><td>Escala</td><td class="num">96.020</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc" id="c-citacao">
+            <div class="doc__head"><h3>Citação e fio</h3><p>Citação com fio de laser em cima. <code>.rule</code>, <code>.rule--ink</code> e <code>.rule--laser</code> separam blocos.</p></div>
+            <div class="demo" data-code>
+              <div class="stack stack--lg">
+                <blockquote class="quote"><p>Uma frase curta de alguém que trabalhou com você.</p><cite>Nome, cargo</cite></blockquote>
+                <hr class="rule" />
+                <hr class="rule rule--ink" />
+                <hr class="rule rule--laser" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact laser-host">
+        <div class="laser" style="--y: 5%; --a: -6deg" aria-hidden="true"></div>
+        <div class="laser laser--blue" style="--y: 9%; --a: 5deg" aria-hidden="true"></div>
+        <div class="contact__inner wrap">
+          <h2>Pronto para usar?</h2>
+          <p class="contact__text">Veja tudo montado numa página de portfólio, com conteúdo em PT e EN.</p>
+          <span class="tarja">Sem build, sem dependências</span>
+          <div class="link-rows">
+            <a class="link-row" href="./examples/portfolio/">
+              <span class="link-row__label">Exemplo</span><span class="link-row__value">Portfólio</span>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <dialog class="case-dialog" id="case-dialog" aria-labelledby="case-dialog-title">
-      <div class="case-dialog__head">
-        <span class="tarja tarja--accent" id="case-dialog-tag"></span>
-        <button type="button" class="case-dialog__close" id="case-dialog-close" aria-label="Fechar">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-        </button>
-      </div>
-      <h3 class="case-dialog__title" id="case-dialog-title"></h3>
-      <dl class="case-dialog__body" id="case-dialog-body"></dl>
-      <p class="stack-line" id="case-dialog-stack"></p>
-    </dialog>
+    <footer class="footer">
+      <div class="footer__inner wrap"><span>Flyer stylesheet</span><span>Club flyer × Hermes</span></div>
+    </footer>
 
-    <script src="./scripts/content.js" defer></script>
-    <script src="./scripts/main.js" defer></script>
+    <script src="./docs/catalog.js" defer></script>
+    <script src="./flyer/flyer.js" defer></script>
   </body>
 </html>
