@@ -15,9 +15,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" />
-    <link rel="stylesheet" href="./styles/main.css" />
+    <link rel="stylesheet" href="../../flyer/flyer.css" />
   </head>
-  <body>
+  <body class="flyer-frame">
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
     <header class="topbar">
@@ -32,9 +32,9 @@
         </a>
         <div class="topbar__group topbar__group--end">
           <a class="topbar__link" href="#ferramentas" data-i18n="nav.stack">Ferramentas</a>
-          <div class="lang" role="group" aria-label="Idioma / Language">
-            <button type="button" class="lang__btn" data-lang="pt-br" aria-pressed="true">PT</button>
-            <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
+          <div class="segmented" role="group" aria-label="Idioma / Language">
+            <button type="button" class="segmented__btn" data-lang="pt-br" aria-pressed="true">PT</button>
+            <button type="button" class="segmented__btn" data-lang="en" aria-pressed="false">EN</button>
           </div>
           <a href="#contato" class="btn btn--sm" data-i18n="nav.cta">Falar comigo</a>
         </div>
@@ -43,7 +43,7 @@
 
     <main id="conteudo">
       <noscript>
-        <!-- Versão sem JavaScript. Mantenha alinhada com scripts/content.js. -->
+        <!-- Versão sem JavaScript. Mantenha alinhada com content.js. -->
         <div class="noscript wrap">
           <h1>Seu Nome // Sua área</h1>
           <p class="lead">Seu cargo: uma frase curta sobre o tipo de problema que você resolve e em que escala.</p>
@@ -72,19 +72,20 @@
       <div id="app"></div>
     </main>
 
-    <dialog class="case-dialog" id="case-dialog" aria-labelledby="case-dialog-title">
-      <div class="case-dialog__head">
+    <dialog class="dialog" id="case-dialog" aria-labelledby="case-dialog-title">
+      <div class="dialog__head">
         <span class="tarja tarja--accent" id="case-dialog-tag"></span>
-        <button type="button" class="case-dialog__close" id="case-dialog-close" aria-label="Fechar">
+        <button type="button" class="icon-btn" id="case-dialog-close" data-dialog-close aria-label="Fechar">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
-      <h3 class="case-dialog__title" id="case-dialog-title"></h3>
-      <dl class="case-dialog__body" id="case-dialog-body"></dl>
-      <p class="stack-line" id="case-dialog-stack"></p>
+      <h3 class="dialog__title" id="case-dialog-title"></h3>
+      <dl class="dialog__body" id="case-dialog-body"></dl>
+      <p class="dialog__foot stack-line" id="case-dialog-stack"></p>
     </dialog>
 
-    <script src="./scripts/content.js" defer></script>
-    <script src="./scripts/main.js" defer></script>
+    <script src="../../flyer/flyer.js" defer></script>
+    <script src="./content.js" defer></script>
+    <script src="./main.js" defer></script>
   </body>
 </html>

@@ -1,4 +1,5 @@
-// Renderização do site. Não guarde conteúdo aqui: tudo vem de window.SITE (scripts/content.js).
+// Renderização do exemplo. Não guarde conteúdo aqui: tudo vem de window.SITE (content.js).
+// As classes são as da biblioteca (flyer/components.css); a faixa, o dialog e o fechar ficam com flyer/flyer.js.
 (() => {
   "use strict";
 
@@ -9,7 +10,6 @@
   const app = document.getElementById("app");
   const dialog = document.getElementById("case-dialog");
   let currentLang = DEFAULT_LANG;
-  let marqueePaused = false;
 
   // ---------- helpers ----------
   const SVG_NS = "http://www.w3.org/2000/svg";
@@ -30,7 +30,7 @@
     return el;
   }
 
-  function icon(path, size = 16, stroke = 2.5) {
+  function icon(path, size = 16, stroke = 2) {
     const svg = document.createElementNS(SVG_NS, "svg");
     for (const [k, v] of Object.entries({ width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": stroke, "aria-hidden": "true" })) {
       svg.setAttribute(k, v);
@@ -43,8 +43,6 @@
 
   const ICONS = {
     external: "M7 17 17 7M8 7h9v9",
-    pause: "M8 5v14M16 5v14",
-    play: "M7 5l12 7-12 7z",
     github: "M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21",
   };
 
@@ -67,9 +65,9 @@
     }
   }
 
-  // Laser: linha nítida e decorativa. modifier: "" (vermelho), "ink" (claro) ou "blue".
-  function laser(style, modifier = "") {
-    return h("div", { class: `laser${modifier ? ` laser--${modifier}` : ""}`, "aria-hidden": "true", style });
+  // Laser: y e a viram --y e --a; modifier "" (vermelho), "ink" ou "blue".
+  function laser(y, a, modifier = "") {
+    return h("div", { class: `laser${modifier ? ` laser--${modifier}` : ""}`, style: `--y: ${y}; --a: ${a}`, "aria-hidden": "true" });
   }
 
   // ---------- seções ----------
@@ -81,17 +79,17 @@
     const [first, second] = c.hero.titleLines;
     const link = SITE.heroLink;
 
-    return h("section", { id: "topo", class: "hero" }, [
-      laser("left: -10%; width: 120%; top: 18%; transform: rotate(-9deg)"),
-      laser("left: -10%; width: 120%; top: 12%; transform: rotate(6deg)", "ink"),
-      laser("left: -10%; width: 120%; top: 30%; transform: rotate(14deg)", "blue"),
+    return h("section", { id: "topo", class: "hero laser-host" }, [
+      laser("18%", "-9deg"),
+      laser("12%", "6deg", "ink"),
+      laser("30%", "14deg", "blue"),
       h("div", { class: "hero__inner wrap" }, [
         h("h1", {}, [first, second ? h("br") : null, second]),
         h("p", { class: "lead", text: c.hero.subtitle }),
         h("div", { class: "hero__actions" }, [
           h("a", { class: "btn", href: "#casos", text: c.hero.ctaCases }),
           link && h("a", { class: "btn btn--quiet", href: link.href, target: "_blank", rel: "noreferrer" }, [
-            link.icon && ICONS[link.icon] ? icon(ICONS[link.icon], 16, 2) : null,
+            link.icon && ICONS[link.icon] ? icon(ICONS[link.icon]) : null,
             link.label,
           ]),
         ]),
@@ -100,53 +98,35 @@
   }
 
   function renderMarquee(c) {
-    const items = [];
-    // A lista é duplicada para o loop de -50% emendar sem salto.
-    for (let i = 0; i < 2; i += 1) {
-      c.marquee.forEach((item) => items.push(h("span", { text: item }), h("span", { text: "/" })));
-    }
-    const band = h("div", { class: `marquee${marqueePaused ? " marquee--paused" : ""}` });
-    const toggle = h("button", { type: "button", class: "marquee__toggle" });
-    const syncToggle = () => {
-      toggle.setAttribute("aria-label", marqueePaused ? c.marqueeControls.play : c.marqueeControls.pause);
-      toggle.replaceChildren(icon(marqueePaused ? ICONS.play : ICONS.pause, 18, 2));
-    };
-    toggle.addEventListener("click", () => {
-      marqueePaused = !marqueePaused;
-      band.classList.toggle("marquee--paused", marqueePaused);
-      syncToggle();
-    });
-    syncToggle();
-    band.append(h("div", { class: "marquee__track", "aria-hidden": "true" }, items), toggle);
-    return band;
+    return h("div", { class: "marquee" }, [
+      h("div", { class: "marquee__track" }, c.marquee.flatMap((item) => [h("span", { text: item }), h("span", { text: "/" })])),
+      h("button", { type: "button", class: "marquee__toggle", "data-label-pause": c.marqueeControls.pause, "data-label-play": c.marqueeControls.play }),
+    ]);
   }
 
   function detailsButton(c, item) {
     return h("button", {
       type: "button",
-      class: "case__more",
+      class: "link-btn",
       "aria-label": `${c.cases.details}: ${item.title}`,
       text: c.cases.details,
       onClick: () => openCase(item),
     });
   }
 
-  function caseVisual(item) {
+  function casePanel(item, ratio) {
     const art = item.image
-      ? [h("img", { class: "case__img", src: item.image, alt: item.imageAlt || "", loading: "lazy" })]
-      : [
-          laser("left: -10%; width: 120%; top: 30%; transform: rotate(-12deg)"),
-          laser("left: -10%; width: 120%; top: 42%; transform: rotate(8deg)", "ink"),
-        ];
-    return h("figure", { class: "case__visual" }, [...art, h("figcaption", { class: "tarja", text: item.stack })]);
+      ? [h("img", { class: "panel__img", src: item.image, alt: item.imageAlt || "", loading: "lazy" })]
+      : [laser("30%", "-12deg"), laser("42%", "8deg", "ink")];
+    return h("figure", { class: `panel laser-host${ratio ? ` panel--${ratio}` : ""}` }, [...art, h("figcaption", { class: "tarja", text: item.stack })]);
   }
 
-  function caseFigures(item) {
+  function caseStats(item) {
     if (!item.figures) return null;
-    return h("div", { class: "figures" }, item.figures.map((figure) =>
-      h("div", { class: "figures__item" }, [
-        h("span", { class: "figures__value", text: figure.value }),
-        h("span", { class: "figures__text", text: figure.text }),
+    return h("div", { class: "stats" }, item.figures.map((figure) =>
+      h("div", { class: "stat" }, [
+        h("span", { class: "stat__value", text: figure.value }),
+        h("span", { class: "stat__text", text: figure.text }),
       ])
     ));
   }
@@ -154,9 +134,9 @@
   function caseBody(c, item) {
     return [
       h("h3", { class: "case__title", text: item.title }),
-      h("p", { class: "case__sector", text: item.sector }),
+      h("p", { class: "case__meta", text: item.sector }),
       h("p", { class: "case__summary", text: item.summary }),
-      caseFigures(item),
+      caseStats(item),
       item.impact ? h("p", { class: "case__impact" }, [h("strong", { text: `${c.cases.labels.impact}: ` }), item.impact]) : null,
       detailsButton(c, item),
     ];
@@ -169,23 +149,23 @@
     return h("section", { id: "casos", class: "section--alt" }, [
       h("div", { class: "section__inner wrap" }, [
         sectionHead(c.cases.title),
-        lead && h("article", { class: "case case--lead" }, [
-          caseVisual(lead),
-          h("div", { class: "case__body" }, caseBody(c, lead)),
+        lead && h("article", { class: "split split--center" }, [
+          casePanel(lead, "4x3"),
+          h("div", { class: "case" }, caseBody(c, lead)),
         ]),
-        others.length > 0 && h("div", { class: "cases-pair" }, others.map((item) =>
-          h("article", { class: "case" }, [caseVisual(item), ...caseBody(c, item)])
+        others.length > 0 && h("div", { class: "split split--5-7" }, others.map((item) =>
+          h("article", { class: "case" }, [casePanel(item), ...caseBody(c, item)])
         )),
-        bSide.length > 0 && h("div", { class: "bside" }, [
-          h("h3", { class: "bside__title", text: c.cases.bSide }),
-          h("ol", { class: "bside__list" }, bSide.map((item) =>
-            h("li", { class: "bside__row" }, [
-              h("div", { class: "bside__heading" }, [
-                h("h4", { text: item.title }),
-                h("p", { class: "case__sector", text: item.sector }),
+        bSide.length > 0 && h("div", { class: "stack stack--lg" }, [
+          h("h3", { class: "display-s", text: c.cases.bSide }),
+          h("ol", { class: "tracklist" }, bSide.map((item) =>
+            h("li", { class: "tracklist__item" }, [
+              h("div", { class: "tracklist__head" }, [
+                h("h4", { class: "tracklist__title", text: item.title }),
+                h("p", { class: "case__meta", text: item.sector }),
               ]),
-              h("div", { class: "bside__copy" }, [
-                h("p", { class: "case__summary", text: item.summary }),
+              h("div", { class: "tracklist__body" }, [
+                h("p", { text: item.summary }),
                 h("p", { class: "stack-line", text: item.stack }),
               ]),
               detailsButton(c, item),
@@ -203,8 +183,8 @@
         h("ol", { class: "timeline" }, c.timeline.items.map((item) =>
           h("li", { class: `timeline__item${item.current ? " timeline__item--current" : ""}` }, [
             h("span", { class: "timeline__period", text: item.period }),
-            h("span", { class: "timeline__company", text: item.company }),
-            h("span", { class: "timeline__role", text: item.role }),
+            h("span", { class: "timeline__title", text: item.company }),
+            h("span", { class: "timeline__text", text: item.role }),
           ])
         )),
       ]),
@@ -215,9 +195,9 @@
     return h("section", { id: "ferramentas", class: "section--alt" }, [
       h("div", { class: "section__inner wrap" }, [
         sectionHead(c.stack.title),
-        h("div", { class: "stack-groups" }, c.stack.groups.map((group) =>
-          h("div", { class: "stack-group" }, [
-            h("h3", { text: group.title }),
+        h("div", { class: "grid" }, c.stack.groups.map((group) =>
+          h("div", { class: "list-group" }, [
+            h("h3", { class: "list-group__title", text: group.title }),
             h("ul", {}, group.items.map((item) => h("li", { text: item }))),
           ])
         )),
@@ -226,18 +206,18 @@
   }
 
   function renderContact(c) {
-    return h("section", { id: "contato", class: "contact" }, [
-      laser("left: -10%; width: 120%; top: 5%; transform: rotate(-6deg)"),
-      laser("left: -10%; width: 120%; top: 9%; transform: rotate(5deg)", "blue"),
+    return h("section", { id: "contato", class: "contact laser-host" }, [
+      laser("5%", "-6deg"),
+      laser("9%", "5deg", "blue"),
       h("div", { class: "contact__inner wrap" }, [
         h("h2", { text: c.contact.title }),
         h("p", { class: "contact__text", text: c.contact.text }),
-        h("p", { class: "tarja contact__status", text: c.contact.status }),
-        h("div", { class: "contact__links" }, SITE.contacts.map((link) =>
-          h("a", { class: "contact__link", href: link.href, target: link.external ? "_blank" : null, rel: link.external ? "noreferrer" : null }, [
-            h("span", { class: "contact__label", text: c.contact.labels[link.id] || link.id }),
-            h("span", { class: "contact__value", text: link.value }),
-            icon(ICONS.external, 26, 2),
+        h("p", { class: "tarja", text: c.contact.status }),
+        h("div", { class: "link-rows" }, SITE.contacts.map((link) =>
+          h("a", { class: "link-row", href: link.href, target: link.external ? "_blank" : null, rel: link.external ? "noreferrer" : null }, [
+            h("span", { class: "link-row__label", text: c.contact.labels[link.id] || link.id }),
+            h("span", { class: "link-row__value", text: link.value }),
+            icon(ICONS.external, 26),
           ])
         )),
       ]),
@@ -265,19 +245,8 @@
         .flatMap((key) => [h("dt", { text: c.cases.labels[key] }), h("dd", { text: item[key] })])
     );
     document.getElementById("case-dialog-close").setAttribute("aria-label", c.cases.close);
-    if (typeof dialog.showModal === "function") dialog.showModal();
-    else dialog.setAttribute("open", "");
+    window.Flyer.openDialog(dialog);
   }
-
-  function closeCase() {
-    if (typeof dialog.close === "function") dialog.close();
-    else dialog.removeAttribute("open");
-  }
-
-  document.getElementById("case-dialog-close").addEventListener("click", closeCase);
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) closeCase();
-  });
 
   // ---------- idioma ----------
   function applyStaticCopy(c, lang) {
@@ -294,7 +263,7 @@
       const value = get(c, el.dataset.i18nAria);
       if (value) el.setAttribute("aria-label", value);
     });
-    document.querySelectorAll(".lang__btn").forEach((btn) => {
+    document.querySelectorAll("[data-lang]").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
     });
   }
@@ -312,9 +281,10 @@
       renderContact(c),
       renderFooter(c)
     );
+    window.Flyer.init(app);
   }
 
-  document.querySelectorAll(".lang__btn").forEach((btn) => {
+  document.querySelectorAll("[data-lang]").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (btn.dataset.lang === currentLang) return;
       saveLang(btn.dataset.lang);
