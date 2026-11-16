@@ -1,11 +1,12 @@
 # flyer-stylesheet
 
-Biblioteca CSS no estilo **club flyer × Hermes**: fundo azul-marinho, azul elétrico como cor da marca, laser vermelho em linha nítida, Archivo condensada fina no display, tarjas sobre as imagens e uma página emoldurada por um fio azul.
+Biblioteca CSS no estilo **club flyer**: fundo azul-marinho, azul elétrico como cor da marca, laser vermelho em linha nítida, Archivo condensada fina no display, tarjas sobre as imagens e uma página emoldurada por um fio azul.
 
 HTML, CSS e um pouco de JavaScript. Sem build, sem dependências.
 
 - `index.html` é o **catálogo**: cores, tipografia, layout e cada componente com variantes e o HTML para copiar.
 - `examples/portfolio/` é um **site de portfólio completo** montado com a biblioteca, em PT e EN.
+- `react/` é a **versão React + TypeScript + Vite**: os mesmos componentes em TSX, sobre o mesmo CSS, com catálogo e portfólio próprios. Veja [react/README.md](react/README.md).
 
 ## Estrutura
 
@@ -20,6 +21,7 @@ flyer/
 index.html         catálogo
 docs/              estilos e script só do catálogo
 examples/portfolio/  exemplo de site (content.js + main.js)
+react/             versão React + TS + Vite (componentes, catálogo e portfólio)
 tools/serve.mjs    servidor local mínimo em Node
 ```
 

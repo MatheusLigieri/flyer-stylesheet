@@ -1,0 +1,44 @@
+{
+  "name": "flyer-react",
+  "version": "0.1.0",
+  "description": "Componentes React do estilo club flyer × Hermes, sobre o CSS da flyer/",
+  "private": true,
+  "type": "module",
+  "main": "./dist/flyer-react.js",
+  "module": "./dist/flyer-react.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/flyer-react.js"
+    },
+    "./style.css": "./dist/flyer-react.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build --mode lib && tsc -p tsconfig.build.json",
+    "build:demo": "vite build",
+    "preview": "vite preview"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~5.9",
+    "vite": "^8.3.7"
+  }
+}

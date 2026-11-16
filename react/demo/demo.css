@@ -1,0 +1,8 @@
+/* Ajustes só do demo React. */
+.code-block {
+  margin: 0; padding: var(--space-md); overflow-x: auto;
+  background: var(--color-paper-2); border: 1px solid var(--color-rule); color: var(--color-ink-2);
+  font-size: var(--text-xs); line-height: 1.6;
+}
+.section--alt .demo { background: var(--color-paper); }
+.section--alt .demo--alt { background: var(--color-paper-2); }
